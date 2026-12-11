@@ -12,4 +12,5 @@ class WorkerConsole(Worker):
     def traiter(self, job: Job) -> str:
         # TODO : afficher et retourner le message
         # Format : "[WorkerConsole] Traitement du job #<id> : <format_entree> → <format_sortie>"
-        pass
+        print(f"[WorkerConsole] Traitement du job #{job.id} : {job.format_entree} → {job.format_sortie}")
+        return f"[WorkerConsole] Traitement du job #{job.id} : {job.format_entree} → {job.format_sortie}"

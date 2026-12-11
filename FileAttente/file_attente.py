@@ -9,22 +9,34 @@ class FileAttente:
     _verrou_classe = threading.Lock()
  
     def __new__(cls):
-        # TODO : implémenter le Singleton
-        pass
+        if cls._instance is None:
+            with cls._verrou_classe:
+                cls._instance = super(FileAttente, cls).__new__(cls)
+                cls._instance._initialiser()
+                return cls._instance
+        else:
+            return cls._instance
  
     def _initialiser(self):
-        # TODO : initialiser la liste de jobs
-        pass
+        self._liste_jobs = []
  
     def soumettre(self, job: Job) -> None:
-        # TODO : ajouter le job à la file
-        pass
+        self._liste_jobs.append(job)
  
     def traiter_prochain(self, worker: Worker) -> str | None:
         # TODO : retirer le premier job et le faire traiter par le worker
         # Retourner None si la file est vide
-        pass
+        if self._liste_jobs == []:
+            return None
+        
+        premier_job = self._liste_jobs[0]
+
+        self._liste_jobs.pop(0)
+        return worker.traiter(premier_job)
  
     def nb_en_attente(self) -> int:
         # TODO : retourner le nombre de jobs dans la file
-        pass
+        return len(self._liste_jobs)
+
+    def liste_jobs(self) -> list[Job]:
+        return self._liste_jobs
